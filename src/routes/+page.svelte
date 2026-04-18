@@ -1,3 +1,8 @@
+<script lang="ts">
+	import CurveEditor from '$lib/components/CurveEditor.svelte';
+	import PaperPanel from '$lib/components/PaperPanel.svelte';
+</script>
+
 <svelte:head>
 	<title>curve-and-copy · a drafting-table for motion curves</title>
 	<meta
@@ -7,23 +12,41 @@
 </svelte:head>
 
 <main>
-	<h1 class="wordmark">curve<em class="sep">·and·</em>copy</h1>
-	<p class="tag">a drafting-table for motion curves</p>
+	<header class="head">
+		<h1 class="wordmark">curve<em class="sep">·and·</em>copy</h1>
+		<p class="tag">a drafting-table for motion curves</p>
+	</header>
+
+	<section class="editor">
+		<PaperPanel title="CURVE" tag="unit box">
+			<CurveEditor />
+		</PaperPanel>
+	</section>
 </main>
 
 <style>
 	main {
 		min-height: 100dvh;
-		display: grid;
-		place-items: center;
-		gap: 8px;
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		padding: 28px 24px 60px;
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	.head {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 4px;
 	}
 
 	.wordmark {
 		margin: 0;
 		font-family: var(--font-serif);
 		font-weight: 500;
-		font-size: 52px;
+		font-size: 44px;
 		letter-spacing: -0.01em;
 		color: var(--color-ink);
 	}
@@ -37,9 +60,13 @@
 	.tag {
 		margin: 0;
 		font-family: var(--font-mono);
-		font-size: 11px;
-		letter-spacing: 0.24em;
+		font-size: 10px;
+		letter-spacing: 0.28em;
 		text-transform: uppercase;
 		color: var(--color-ink-soft);
+	}
+
+	.editor {
+		max-width: 560px;
 	}
 </style>
