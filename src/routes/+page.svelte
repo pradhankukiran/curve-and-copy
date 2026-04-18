@@ -4,10 +4,38 @@
 	import Readout from '$lib/components/Readout.svelte';
 	import Preview from '$lib/components/Preview.svelte';
 	import PresetShelf from '$lib/components/PresetShelf.svelte';
+	import InkButton from '$lib/components/InkButton.svelte';
 	import { curve } from '$lib/state/curve.svelte';
 	import { ui } from '$lib/state/ui.svelte';
 	import { PRESETS } from '$lib/math/presets';
 	import { formatCurve } from '$lib/media/copy';
+	import { onMount } from 'svelte';
+
+	onMount(() => {
+		if (window.location.hash) curve.fromHash(window.location.hash);
+	});
+
+	let hashWriteTimer: ReturnType<typeof setTimeout> | null = null;
+	$effect(() => {
+		const hash = curve.toHash();
+		if (hashWriteTimer) clearTimeout(hashWriteTimer);
+		hashWriteTimer = setTimeout(() => {
+			if (typeof window !== 'undefined') {
+				history.replaceState(null, '', `${window.location.pathname}${hash}`);
+			}
+		}, 220);
+	});
+
+	async function shareUrl() {
+		if (typeof window === 'undefined') return;
+		const url = `${window.location.origin}${window.location.pathname}${curve.toHash()}`;
+		try {
+			await navigator.clipboard.writeText(url);
+			ui.flashCopied(url);
+		} catch (err) {
+			console.warn('share copy failed', err);
+		}
+	}
 
 	function onKey(e: KeyboardEvent) {
 		const target = e.target as HTMLElement | null;
@@ -50,8 +78,15 @@
 
 <main>
 	<header class="head">
-		<h1 class="wordmark">curve<em class="sep">·and·</em>copy</h1>
-		<p class="tag">a drafting-table for motion curves</p>
+		<div class="title-block">
+			<h1 class="wordmark">curve<em class="sep">·and·</em>copy</h1>
+			<p class="tag">a drafting-table for motion curves</p>
+		</div>
+		<div class="head-actions">
+			<InkButton size="sm" variant="paper" ariaLabel="Share URL" onclick={shareUrl}>
+				{#snippet children()}<span class="ctl-label">share link</span>{/snippet}
+			</InkButton>
+		</div>
 	</header>
 
 	<div class="bench">
@@ -94,9 +129,29 @@
 
 	.head {
 		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 24px;
+		flex-wrap: wrap;
+	}
+
+	.title-block {
+		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 4px;
+	}
+
+	.head-actions {
+		display: flex;
+		gap: 8px;
+	}
+
+	.ctl-label {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
 	}
 
 	.wordmark {
