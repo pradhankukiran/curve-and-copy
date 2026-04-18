@@ -5,6 +5,8 @@
 	import Preview from '$lib/components/Preview.svelte';
 	import PresetShelf from '$lib/components/PresetShelf.svelte';
 	import InkButton from '$lib/components/InkButton.svelte';
+	import SerialPlate from '$lib/components/SerialPlate.svelte';
+	import CornerCrosshair from '$lib/components/CornerCrosshair.svelte';
 	import { curve } from '$lib/state/curve.svelte';
 	import { ui } from '$lib/state/ui.svelte';
 	import { PRESETS } from '$lib/math/presets';
@@ -114,17 +116,69 @@
 			<PresetShelf />
 		</PaperPanel>
 	</section>
+
+	<footer class="footer">
+		<SerialPlate serial="A-001" title="MOTION CURVE" />
+		<span class="caveat">drafted locally. pasted anywhere.</span>
+		<span class="shortcut-note">
+			<kbd>P</kbd> play · <kbd>C</kbd> copy · <kbd>R</kbd> reset · <kbd>1…9</kbd> preset
+		</span>
+	</footer>
+
+	<!-- Corner registration crosshairs around the whole bench -->
+	<CornerCrosshair position="tl" />
+	<CornerCrosshair position="tr" />
+	<CornerCrosshair position="bl" />
+	<CornerCrosshair position="br" />
 </main>
 
 <style>
 	main {
+		position: relative;
 		min-height: 100dvh;
 		display: flex;
 		flex-direction: column;
 		gap: 24px;
-		padding: 28px 24px 60px;
+		padding: 28px 36px 60px;
 		max-width: 1200px;
 		margin: 0 auto;
+	}
+
+	.footer {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 14px;
+		padding-top: 16px;
+		border-top: 1px dashed var(--color-ink-ghost);
+	}
+
+	.caveat {
+		font-family: var(--font-hand);
+		font-size: 20px;
+		color: var(--color-red-pen);
+		transform: rotate(-1.2deg);
+	}
+
+	.shortcut-note {
+		margin-left: auto;
+		font-family: var(--font-mono);
+		font-size: 10px;
+		letter-spacing: 0.14em;
+		color: var(--color-ink-soft);
+		text-transform: uppercase;
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.shortcut-note kbd {
+		display: inline-block;
+		padding: 1px 6px;
+		background: var(--color-paper);
+		border: 1px solid var(--color-ink);
+		font-family: var(--font-mono);
+		font-size: 10px;
 	}
 
 	.head {
