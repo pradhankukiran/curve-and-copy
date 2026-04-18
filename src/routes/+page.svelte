@@ -98,24 +98,20 @@
 			</PaperPanel>
 		</section>
 
-		<section class="preview">
+		<aside class="rail">
 			<PaperPanel title="PREVIEW" tag="run &amp; compare" pad="lg">
 				<Preview />
 			</PaperPanel>
-		</section>
+
+			<PaperPanel title="OUTPUT" tag="paste anywhere">
+				<Readout />
+			</PaperPanel>
+
+			<PaperPanel title="PRESETS" tag="press 1–9" pad="md">
+				<PresetShelf />
+			</PaperPanel>
+		</aside>
 	</div>
-
-	<section class="readout">
-		<PaperPanel title="OUTPUT" tag="paste anywhere">
-			<Readout />
-		</PaperPanel>
-	</section>
-
-	<section class="presets">
-		<PaperPanel title="PRESETS" tag="press 1–9" pad="md">
-			<PresetShelf />
-		</PaperPanel>
-	</section>
 
 	<footer class="footer">
 		<SerialPlate serial="A-001" title="MOTION CURVE" />
@@ -234,22 +230,23 @@
 
 	.bench {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
+		grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
 		gap: 24px;
 		align-items: start;
 	}
 
-	.editor,
-	.preview {
+	.editor {
 		min-width: 0;
 	}
 
-	.readout,
-	.presets {
-		max-width: 900px;
+	.rail {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		min-width: 0;
 	}
 
-	@media (max-width: 820px) {
+	@media (max-width: 900px) {
 		.bench {
 			grid-template-columns: 1fr;
 		}
