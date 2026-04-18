@@ -3,8 +3,8 @@
 	import { ui } from '$lib/state/ui.svelte';
 	import { draggable, type DragInfo } from '$lib/actions/draggable';
 
-	const PAD_TOP = 80; // allow overshoot above 1
-	const PAD_BOTTOM = 80; // allow overshoot below 0
+	const PAD_TOP = 50; // allow overshoot above 1
+	const PAD_BOTTOM = 50; // allow overshoot below 0
 	const SIZE = 440;
 	const VB_W = SIZE;
 	const VB_H = SIZE + PAD_TOP + PAD_BOTTOM;
@@ -279,7 +279,8 @@
 
 	.svg {
 		width: 100%;
-		max-width: 760px;
+		max-width: 640px;
+		max-height: 640px;
 		height: auto;
 		display: block;
 	}
