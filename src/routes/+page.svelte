@@ -2,6 +2,7 @@
 	import CurveEditor from '$lib/components/CurveEditor.svelte';
 	import PaperPanel from '$lib/components/PaperPanel.svelte';
 	import Readout from '$lib/components/Readout.svelte';
+	import Preview from '$lib/components/Preview.svelte';
 </script>
 
 <svelte:head>
@@ -18,11 +19,19 @@
 		<p class="tag">a drafting-table for motion curves</p>
 	</header>
 
-	<section class="editor">
-		<PaperPanel title="CURVE" tag="unit box">
-			<CurveEditor />
-		</PaperPanel>
-	</section>
+	<div class="bench">
+		<section class="editor">
+			<PaperPanel title="CURVE" tag="unit box">
+				<CurveEditor />
+			</PaperPanel>
+		</section>
+
+		<section class="preview">
+			<PaperPanel title="PREVIEW" tag="run &amp; compare" pad="lg">
+				<Preview />
+			</PaperPanel>
+		</section>
+	</div>
 
 	<section class="readout">
 		<PaperPanel title="OUTPUT" tag="paste anywhere">
@@ -73,11 +82,25 @@
 		color: var(--color-ink-soft);
 	}
 
-	.editor {
-		max-width: 560px;
+	.bench {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
+		gap: 24px;
+		align-items: start;
+	}
+
+	.editor,
+	.preview {
+		min-width: 0;
 	}
 
 	.readout {
-		max-width: 640px;
+		max-width: 720px;
+	}
+
+	@media (max-width: 820px) {
+		.bench {
+			grid-template-columns: 1fr;
+		}
 	}
 </style>
