@@ -279,7 +279,7 @@
 
 	.svg {
 		width: 100%;
-		max-width: 500px;
+		max-width: 760px;
 		height: auto;
 		display: block;
 	}

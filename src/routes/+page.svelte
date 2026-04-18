@@ -135,8 +135,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: 24px;
-		padding: 28px 36px 60px;
-		max-width: 1200px;
+		padding: 28px 28px 60px;
+		max-width: 1680px;
 		margin: 0 auto;
 	}
 
@@ -230,8 +230,8 @@
 
 	.bench {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
-		gap: 24px;
+		grid-template-columns: minmax(0, 1.15fr) minmax(360px, 1fr);
+		gap: 28px;
 		align-items: start;
 	}
 
