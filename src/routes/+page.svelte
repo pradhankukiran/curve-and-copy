@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CurveEditor from '$lib/components/CurveEditor.svelte';
 	import PaperPanel from '$lib/components/PaperPanel.svelte';
+	import Readout from '$lib/components/Readout.svelte';
 </script>
 
 <svelte:head>
@@ -20,6 +21,12 @@
 	<section class="editor">
 		<PaperPanel title="CURVE" tag="unit box">
 			<CurveEditor />
+		</PaperPanel>
+	</section>
+
+	<section class="readout">
+		<PaperPanel title="OUTPUT" tag="paste anywhere">
+			<Readout />
 		</PaperPanel>
 	</section>
 </main>
@@ -68,5 +75,9 @@
 
 	.editor {
 		max-width: 560px;
+	}
+
+	.readout {
+		max-width: 640px;
 	}
 </style>
