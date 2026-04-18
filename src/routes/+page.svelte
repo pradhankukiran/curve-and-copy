@@ -3,7 +3,42 @@
 	import PaperPanel from '$lib/components/PaperPanel.svelte';
 	import Readout from '$lib/components/Readout.svelte';
 	import Preview from '$lib/components/Preview.svelte';
+	import PresetShelf from '$lib/components/PresetShelf.svelte';
+	import { curve } from '$lib/state/curve.svelte';
+	import { ui } from '$lib/state/ui.svelte';
+	import { PRESETS } from '$lib/math/presets';
+	import { formatCurve } from '$lib/media/copy';
+
+	function onKey(e: KeyboardEvent) {
+		const target = e.target as HTMLElement | null;
+		if (target && (target.tagName === 'INPUT' || target.tagName === 'SELECT' || target.tagName === 'TEXTAREA')) return;
+		if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+		if (e.key === 'p' || e.key === 'P') {
+			e.preventDefault();
+			ui.togglePlay();
+			return;
+		}
+		if (e.key === 'r' || e.key === 'R') {
+			e.preventDefault();
+			curve.reset();
+			return;
+		}
+		if (e.key === 'c' || e.key === 'C') {
+			e.preventDefault();
+			const text = formatCurve(curve.points, ui.format);
+			navigator.clipboard?.writeText(text).then(() => ui.flashCopied(text));
+			return;
+		}
+		const n = Number(e.key);
+		if (!Number.isNaN(n) && n >= 1 && n <= PRESETS.length) {
+			e.preventDefault();
+			curve.applyPoints(PRESETS[n - 1].points);
+		}
+	}
 </script>
+
+<svelte:window onkeydown={onKey} />
 
 <svelte:head>
 	<title>curve-and-copy · a drafting-table for motion curves</title>
@@ -36,6 +71,12 @@
 	<section class="readout">
 		<PaperPanel title="OUTPUT" tag="paste anywhere">
 			<Readout />
+		</PaperPanel>
+	</section>
+
+	<section class="presets">
+		<PaperPanel title="PRESETS" tag="press 1–9" pad="md">
+			<PresetShelf />
 		</PaperPanel>
 	</section>
 </main>
@@ -94,8 +135,9 @@
 		min-width: 0;
 	}
 
-	.readout {
-		max-width: 720px;
+	.readout,
+	.presets {
+		max-width: 900px;
 	}
 
 	@media (max-width: 820px) {
